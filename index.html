@@ -1126,8 +1126,10 @@ body::before {
 </div>
 
 <div class="modal-overlay" id="m-assess">
-  <div class="modal-box" id="assess-box">
+  <div class="modal-box" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
     <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="assess-box" style="overflow-y:auto;padding:48px 28px 28px;flex:1;min-height:0;">
+    </div>
   </div>
 </div>
 
@@ -1228,7 +1230,7 @@ body::before {
         </div>
       </div>
     </div>
-    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io','_blank')">Get CERTIFY BUNDLE — Free Assessment →</button>
+    <a href="https://certify.clearanceiq.io" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;" onclick="closeModal()">Go to CERTIFY — Start Your Bundle →</a>
     <div class="modal-fine">Pay once · Full audit-ready package · Save $99 vs. separate</div>
   </div>
 </div>
@@ -1702,7 +1704,6 @@ function renderQuestion() {
   var box = document.getElementById('assess-box');
 
   box.innerHTML =
-    '<button class="modal-close" onclick="closeModal()">✕</button>' +
     '<div class="modal-eyebrow">CMMC Phase 1 · Question ' + (currentQ + 1) + ' of ' + QUESTIONS.length + '</div>' +
     '<div class="assess-progress"><div class="assess-progress-fill" style="width:' + pct + '%"></div></div>' +
     '<div class="assess-family">' + q.family + '</div>' +
@@ -1851,7 +1852,7 @@ function showResults() {
 
   var ctaHtml = noCUI
     ? '<button class="modal-btn-primary" onclick="closeModal()">Got it — CMMC may not apply</button>'
-    : '<button class="modal-btn-primary" onclick="window.open(\'https://certify.clearanceiq.io\',\'_blank\')">Get CERTIFY BUNDLE — $699 →</button>';
+    : '<a href="https://certify.clearanceiq.io" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;">Get CERTIFY BUNDLE — $699 →</a>';
 
   var emailHtml = !noCUI ? (
     '<div style="margin-top:16px;border-top:1px solid rgba(56,217,245,0.1);padding-top:14px;">' +
@@ -1867,7 +1868,6 @@ function showResults() {
 
   var box = document.getElementById('assess-box');
   box.innerHTML =
-    '<button class="modal-close" onclick="closeModal()">✕</button>' +
     '<div class="modal-eyebrow">Assessment Complete · SPRS Estimate</div>' +
     '<h3 class="modal-h">Your baseline score</h3>' +
     '<div class="score-row">' +
