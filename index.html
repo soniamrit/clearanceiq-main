@@ -1042,6 +1042,89 @@ body::before {
 </style>
 
 <!-- ── Modals ── -->
+
+<!-- HOW IT WORKS explainer modal -->
+<div class="modal-overlay" id="m-how">
+  <div class="modal-box" style="max-width:580px;">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-eyebrow">ClearanceIQ CERTIFY — How It Works</div>
+    <h3 class="modal-h">From zero to CMMC-compliant in 3 steps</h3>
+    <div class="modal-steps">
+      <div class="mstep">
+        <div class="mstep-num">1</div>
+        <div class="mstep-body">
+          <strong>DISCOVER — Free, anonymous baseline (4 min)</strong>
+          <p>Answer 13 yes/no questions covering your CUI environment. See your SPRS score estimate, auto-fail risks, and gap report across all 14 NIST 800-171 families. No account, no company name, no data leaves your browser.</p>
+        </div>
+      </div>
+      <div class="mstep">
+        <div class="mstep-num">2</div>
+        <div class="mstep-body">
+          <strong>CERTIFY — 110-control documentation (60–90 min)</strong>
+          <p>Walk through every NIST SP 800-171 control at certify.clearanceiq.io. Answer implementation status and add evidence descriptions. AI generates your System Security Plan (SSP) and Plan of Action &amp; Milestones (POA&amp;M) in real time.</p>
+        </div>
+      </div>
+      <div class="mstep">
+        <div class="mstep-num">3</div>
+        <div class="mstep-body">
+          <strong>RED TEAM &amp; SUBMIT — AI-hardened, audit-ready</strong>
+          <p>Optionally run the AI Red Team review to stress-test your control claims before submission. Download your complete package as editable .docx + .pdf — ready for DFARS submission and SPRS score reporting.</p>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(56,217,245,0.06);border:1px solid rgba(56,217,245,0.18);border-radius:10px;padding:14px 16px;margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--cyan);margin-bottom:8px;">What DISCOVER delivers — free, right now</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;">
+        <div style="font-size:13px;color:var(--fg-muted);">✓ Estimated SPRS score (0–110)</div>
+        <div style="font-size:13px;color:var(--fg-muted);">✓ Auto-fail risk alerts</div>
+        <div style="font-size:13px;color:var(--fg-muted);">✓ All 14 NIST family breakdown</div>
+        <div style="font-size:13px;color:var(--fg-muted);">✓ Exportable gap report (PDF)</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="modal-btn-primary" onclick="closeModal();openModal('m-assess')" style="flex:1;min-width:180px;">Start Free Assessment →</button>
+      <button onclick="closeModal();window.open('https://certify.clearanceiq.io','_blank')" style="flex:1;min-width:180px;background:transparent;border:1px solid rgba(56,217,245,0.4);color:var(--cyan);border-radius:8px;padding:12px 20px;font-weight:600;font-size:14px;cursor:pointer;font-family:Inter,sans-serif;">Go to CERTIFY →</button>
+    </div>
+    <div class="modal-fine">Anonymous-First Architecture™ · Patent Pending U.S. App. 62/110,863</div>
+  </div>
+</div>
+
+<!-- BOOK EXPERT CALL modal -->
+<div class="modal-overlay" id="m-booking">
+  <div class="modal-box" style="max-width:520px;">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-eyebrow">ClearanceIQ Expert Support</div>
+    <h3 class="modal-h">Book a Free 15-Min Expert Call</h3>
+    <p class="modal-p">Talk to a ClearanceIQ CMMC advisor. We'll review your assessment results, answer questions about your documentation package, and help you plan your certification timeline.</p>
+    <div style="background:rgba(56,217,245,0.06);border:1px solid rgba(56,217,245,0.15);border-radius:10px;padding:14px 16px;margin-bottom:18px;">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--cyan);margin-bottom:8px;">What we cover</div>
+      <div style="font-size:13px;color:var(--fg-muted);line-height:1.6;">
+        ✓ Your SPRS score &amp; risk level · ✓ Which product is right for you<br>
+        ✓ Timeline to CMMC Level 2 · ✓ DFARS submission process
+      </div>
+    </div>
+    <form id="m-booking-form" onsubmit="submitBookingRequest(event)" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="text"  id="book-name"  required placeholder="Your Name *" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
+      <input type="email" id="book-email" required placeholder="Work Email *" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
+      <input type="text"  id="book-co"    placeholder="Company Name" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
+      <select id="book-time" style="background:#0d1f33;border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;">
+        <option value="">Preferred time (optional)</option>
+        <option>Mornings (8–11 AM)</option>
+        <option>Midday (11 AM–1 PM)</option>
+        <option>Afternoons (1–5 PM)</option>
+        <option>Flexible — any time works</option>
+      </select>
+      <button type="submit" class="modal-btn-primary" style="margin-top:4px;">Request My Expert Call →</button>
+    </form>
+    <div id="book-ok" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:36px;margin-bottom:10px;">📅</div>
+      <div style="font-size:17px;font-weight:700;color:var(--fg);margin-bottom:6px;">Request received!</div>
+      <div style="font-size:13px;color:var(--fg-muted);">We'll email you a calendar link within 1 business day.<br>Or pick a time now: <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" rel="noopener" style="color:var(--cyan);">Open Calendar →</a></div>
+    </div>
+    <div class="modal-fine" style="margin-top:14px;">No commitment · Free consultation · Expert advisors only</div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="m-assess">
   <div class="modal-box" id="assess-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
@@ -1077,7 +1160,7 @@ body::before {
         </div>
       </div>
     </div>
-    <button class="modal-btn-primary" onclick="closeModal();openModal('m-assess')">Start Free Assessment First →</button>
+    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io','_blank')">Get Started on CERTIFY — Free Assessment →</button>
     <div class="modal-fine">Pay once · Own your docs forever · No subscription</div>
   </div>
 </div>
@@ -1111,7 +1194,7 @@ body::before {
         </div>
       </div>
     </div>
-    <button class="modal-btn-primary" onclick="closeModal();openModal('m-assess')">Start Free Assessment First →</button>
+    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io','_blank')">Get 14-Policy Pack on CERTIFY →</button>
     <div class="modal-fine">Pay once · 14 policy templates · No subscription</div>
   </div>
 </div>
@@ -1145,7 +1228,7 @@ body::before {
         </div>
       </div>
     </div>
-    <button class="modal-btn-primary" onclick="closeModal();openModal('m-assess')">Start Free Assessment → Get Bundle</button>
+    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io','_blank')">Get CERTIFY BUNDLE — Free Assessment →</button>
     <div class="modal-fine">Pay once · Full audit-ready package · Save $99 vs. separate</div>
   </div>
 </div>
@@ -1260,7 +1343,7 @@ body::before {
     </div>
     <div class="hero-actions">
       <button class="btn-primary" onclick="openModal('m-assess')">Start Free SPRS Assessment</button>
-      <button class="btn-ghost" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+      <button class="btn-ghost" onclick="openModal('m-how')">See How It Works</button>
     </div>
   </div>
 </section>
@@ -1547,7 +1630,7 @@ body::before {
       <a href="/privacy-policy.html" target="_blank" style="color:#38d9f5;font-size:13px;text-decoration:none;opacity:0.8;">Privacy Policy</a>
       <a onclick="try{localStorage.removeItem('ciq_consent')}catch(e){}window.location.reload();" style="color:#38d9f5;font-size:13px;text-decoration:none;opacity:0.8;cursor:pointer;">Cookie Settings</a>
       <a href="mailto:hello@clearanceiq.io" style="color:#38d9f5;font-size:13px;text-decoration:none;opacity:0.8;">hello@clearanceiq.io</a>
-      <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" rel="noopener" style="color:#38d9f5;font-size:13px;text-decoration:none;opacity:0.8;">Book Expert Call</a>
+      <a onclick="openModal('m-booking')" style="color:#38d9f5;font-size:13px;text-decoration:none;opacity:0.8;cursor:pointer;">Book Expert Call</a>
     </div>
     ClearanceIQ™ · ClearanceIQ Inc. · 2026<br>
     Anonymous-First Architecture™ · Patent Pending U.S. Applications: 62/110,863 (Anonymous-First Scoring) · 62/110,968 (AS9100/CMMC Crosswalk) · 62/111,830 (AI Red Team Self-Certification)<br>
@@ -1683,6 +1766,47 @@ function showResults() {
     riskLevel = 'CRITICAL';     riskColor = '#ef4444'; riskBg = 'rgba(239,68,68,0.1)';
   }
 
+  // ── Build 14-family status map ──────────────────────────────────────────
+  var ALL_FAMILIES = [
+    { code:'AC', name:'Access Control',           qIdx:[1,4] },
+    { code:'AT', name:'Awareness & Training',      qIdx:[9]  },
+    { code:'AU', name:'Audit & Accountability',    qIdx:[5]  },
+    { code:'CA', name:'Security Assessment',       qIdx:[10] },
+    { code:'CM', name:'Configuration Mgmt',        qIdx:[3]  },
+    { code:'IA', name:'Identification & Auth',     qIdx:[2]  },
+    { code:'IR', name:'Incident Response',         qIdx:[8]  },
+    { code:'MA', name:'Maintenance',               qIdx:[]   },
+    { code:'MP', name:'Media Protection',          qIdx:[7]  },
+    { code:'PE', name:'Physical Protection',       qIdx:[]   },
+    { code:'PS', name:'Personnel Security',        qIdx:[]   },
+    { code:'RA', name:'Risk Assessment',           qIdx:[12] },
+    { code:'SC', name:'System & Comms Protection', qIdx:[11] },
+    { code:'SI', name:'System & Info Integrity',   qIdx:[6]  }
+  ];
+
+  // Build answer map by question index
+  var ansMap = {};
+  for (var ai = 0; ai < answers.length; ai++) { ansMap[answers[ai].q] = answers[ai].answer; }
+
+  var familyData = ALL_FAMILIES.map(function(f) {
+    if (f.qIdx.length === 0) return { code:f.code, name:f.name, status:'notassessed', deduct:0 };
+    var status = 'pass', totalDeduct = 0, isAF = false;
+    for (var qi = 0; qi < f.qIdx.length; qi++) {
+      var idx = f.qIdx[qi]; var ans = ansMap[idx];
+      var q   = QUESTIONS[idx];
+      if (ans === 'no') {
+        totalDeduct += q.deduct;
+        if (q.autofail) isAF = true;
+        if (status !== 'gap' && status !== 'autofail') status = isAF ? 'autofail' : 'gap';
+        else if (isAF) status = 'autofail';
+      } else if (ans === 'unsure' && status === 'pass') {
+        totalDeduct += Math.round(q.deduct * 0.5); status = 'unsure';
+      }
+    }
+    if (isAF) status = 'autofail';
+    return { code:f.code, name:f.name, status:status, deduct:totalDeduct };
+  });
+
   var autofailHtml = '';
   if (autofails.length > 0) {
     autofailHtml =
@@ -1692,24 +1816,38 @@ function showResults() {
       '</div>';
   }
 
-  var gapsHtml = '';
-  if (gaps.length > 0 && !noCUI) {
-    var topGaps = gaps.slice().sort(function(a,b) { return b.deduct - a.deduct; }).slice(0,4);
-    gapsHtml = '<div style="margin-bottom:20px;">' +
-      '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-dim);margin-bottom:8px;">Top Gaps Found</div>';
-    for (var j = 0; j < topGaps.length; j++) {
-      var g = topGaps[j];
-      gapsHtml += '<div class="gap-row">' +
-        '<span>' + g.family + (g.unsure ? ' <span style="font-size:11px;opacity:0.6;">(unsure)</span>' : '') + '</span>' +
-        '<span class="gap-pts">−' + g.deduct + ' pts</span>' +
-      '</div>';
+  // ── All 14 NIST families breakdown ───────────────────────────────────────
+  var familyBreakdownHtml = '';
+  if (!noCUI) {
+    familyBreakdownHtml =
+      '<div style="margin-bottom:16px;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+        '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-dim);">All 14 NIST 800-171 Families</div>' +
+        '<button onclick="exportGapReport(' + score + ',\'' + riskLevel + '\')" style="background:transparent;border:1px solid rgba(56,217,245,0.3);color:var(--cyan);border-radius:5px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;white-space:nowrap;">⬇ Export PDF</button>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">';
+
+    for (var fi = 0; fi < familyData.length; fi++) {
+      var fd = familyData[fi];
+      var icon, color, label;
+      if      (fd.status === 'pass')        { icon='✓'; color='#22c55e'; label='OK'; }
+      else if (fd.status === 'autofail')    { icon='✕'; color='#ef4444'; label='AUTO-FAIL'; }
+      else if (fd.status === 'gap')         { icon='⚠'; color='#ef4444'; label='−'+fd.deduct+' pts'; }
+      else if (fd.status === 'unsure')      { icon='?'; color='#f59e0b'; label='~−'+fd.deduct+' pts'; }
+      else                                  { icon='—'; color='rgba(255,255,255,0.3)'; label='Not assessed'; }
+
+      familyBreakdownHtml +=
+        '<div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:5px 8px;">' +
+          '<span style="font-size:12px;font-weight:600;color:var(--fg);">' + fd.code + ' <span style="font-weight:400;color:var(--fg-muted);font-size:11px;">' + fd.name + '</span></span>' +
+          '<span style="font-size:11px;font-weight:700;color:' + color + ';white-space:nowrap;">' + icon + ' ' + label + '</span>' +
+        '</div>';
     }
-    gapsHtml += '</div>';
+    familyBreakdownHtml += '</div></div>';
   }
 
   var notetxt = noCUI
     ? 'CMMC may not apply — verify with your contracting officer before confirming scope.'
-    : 'Based on 13 screening questions. SSP + POA&M + all 14 policies available as CERTIFY BUNDLE.';
+    : 'Screening estimate · 13 questions · Full 110-control review at certify.clearanceiq.io';
 
   var ctaHtml = noCUI
     ? '<button class="modal-btn-primary" onclick="closeModal()">Got it — CMMC may not apply</button>'
@@ -1740,7 +1878,7 @@ function showResults() {
       '</div>' +
     '</div>' +
     autofailHtml +
-    gapsHtml +
+    familyBreakdownHtml +
     ctaHtml +
     emailHtml +
     '<div class="modal-fine" style="margin-top:12px;">' + notetxt + ' · <span style="color:var(--cyan);cursor:pointer;" onclick="startAssessment()">Retake</span></div>';
@@ -1771,6 +1909,82 @@ function submitScoreEmail(score, riskLevel) {
     var ok = document.getElementById('ciq-email-ok');
     if (ok) { ok.textContent = 'Could not send — please try again'; ok.style.display = 'block'; }
   });
+}
+
+/* ── PDF gap report export ── */
+function exportGapReport(score, riskLevel) {
+  var ALL_FAMS = [
+    { code:'AC', name:'Access Control',           qIdx:[1,4] },
+    { code:'AT', name:'Awareness & Training',      qIdx:[9]  },
+    { code:'AU', name:'Audit & Accountability',    qIdx:[5]  },
+    { code:'CA', name:'Security Assessment',       qIdx:[10] },
+    { code:'CM', name:'Configuration Mgmt',        qIdx:[3]  },
+    { code:'IA', name:'Identification & Auth',     qIdx:[2]  },
+    { code:'IR', name:'Incident Response',         qIdx:[8]  },
+    { code:'MA', name:'Maintenance',               qIdx:[]   },
+    { code:'MP', name:'Media Protection',          qIdx:[7]  },
+    { code:'PE', name:'Physical Protection',       qIdx:[]   },
+    { code:'PS', name:'Personnel Security',        qIdx:[]   },
+    { code:'RA', name:'Risk Assessment',           qIdx:[12] },
+    { code:'SC', name:'System & Comms Protection', qIdx:[11] },
+    { code:'SI', name:'System & Info Integrity',   qIdx:[6]  }
+  ];
+  var ansMap2 = {};
+  for (var ai2 = 0; ai2 < answers.length; ai2++) { ansMap2[answers[ai2].q] = answers[ai2].answer; }
+  var rows = ALL_FAMS.map(function(f) {
+    var status = 'pass', deduct = 0, isAF = false;
+    if (f.qIdx.length === 0) { status = 'notassessed'; }
+    else {
+      for (var qi2 = 0; qi2 < f.qIdx.length; qi2++) {
+        var idx2 = f.qIdx[qi2]; var a2 = ansMap2[idx2]; var q2 = QUESTIONS[idx2];
+        if (a2 === 'no')     { deduct += q2.deduct; if (q2.autofail) isAF = true; if (status === 'pass') status = 'gap'; }
+        else if (a2 === 'unsure' && status === 'pass') { deduct += Math.round(q2.deduct*0.5); status = 'unsure'; }
+      }
+      if (isAF) status = 'autofail';
+    }
+    var label = status==='pass'?'✓ No Gap':status==='autofail'?'✕ AUTO-FAIL (−'+deduct+' pts)':status==='gap'?'⚠ Gap (−'+deduct+' pts)':status==='unsure'?'? Unsure (~−'+deduct+' pts)':'— Not assessed (see full review)';
+    var color = status==='pass'?'#166534':status==='autofail'||status==='gap'?'#991B1B':status==='unsure'?'#92400E':'#374151';
+    var bg    = status==='pass'?'#F0FDF4':status==='autofail'||status==='gap'?'#FEF2F2':status==='unsure'?'#FFFBEB':'#F9FAFB';
+    return '<tr><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;font-weight:700;font-family:\'Courier New\',monospace;color:#1F2937;">'+f.code+'</td><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;">'+f.name+'</td><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;background:'+bg+';color:'+color+';font-weight:600;font-size:13px;">'+label+'</td></tr>';
+  }).join('');
+  var dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  var html='<!DOCTYPE html><html><head><title>ClearanceIQ SPRS Gap Report — '+dateStr+'</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;color:#111;padding:0 24px;}h1{color:#0F172A;font-size:22px;margin-bottom:4px;}h2{color:#1E40AF;font-size:16px;border-bottom:2px solid #DBEAFE;padding-bottom:6px;margin-top:28px;}.score-box{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:10px;padding:20px 24px;margin:20px 0;display:flex;align-items:center;gap:24px;}.score-num{font-size:52px;font-weight:900;color:#1E40AF;line-height:1;}.score-info{flex:1;}.risk-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:13px;background:#FEE2E2;color:#991B1B;}.sub{font-size:12px;color:#6B7280;margin-top:4px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th{background:#1E3A5F;color:white;padding:10px 12px;text-align:left;font-size:13px;}tr:nth-child(even) td{background:#F8FAFC;}.footer{margin-top:36px;font-size:11px;color:#6B7280;border-top:1px solid #E5E7EB;padding-top:14px;line-height:1.6;}@media print{body{margin:20px;}}</style></head><body>'+
+    '<h1>🛡️ ClearanceIQ SPRS Gap Report</h1>'+
+    '<p style="color:#4B5563;font-size:13px;margin:0 0 16px;">Generated: '+dateStr+' · clearanceiq.io · Anonymous-First Architecture™</p>'+
+    '<div class="score-box"><div class="score-num">'+score+'</div><div class="score-info"><div style="font-size:13px;color:#374151;font-weight:600;">Estimated SPRS Score</div><div style="font-size:12px;color:#6B7280;">out of 110 possible points</div><div style="margin-top:8px;"><span class="risk-badge" style="background:'+
+      (riskLevel==='LOW RISK'?'#DCFCE7':riskLevel==='MEDIUM RISK'?'#FEF3C7':'#FEE2E2')+';color:'+
+      (riskLevel==='LOW RISK'?'#166534':riskLevel==='MEDIUM RISK'?'#92400E':'#991B1B')+';">'+riskLevel+'</span></div></div></div>'+
+    '<h2>All 14 NIST SP 800-171 Control Families</h2>'+
+    '<table><thead><tr><th>Code</th><th>Control Family</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="footer">'+
+    '<strong>Screening estimate only</strong> — Based on 13 yes/no questions. The official NIST SP 800-171 assessment covers all 110 controls across these 14 families.<br>'+
+    'Families marked "Not assessed" (MA · Maintenance, PE · Physical Protection, PS · Personnel Security) require the full 110-control review at <strong>certify.clearanceiq.io</strong>.<br><br>'+
+    'Anonymous-First Architecture™ · Patent Pending U.S. App. 62/110,863 · ClearanceIQ Inc. 2026 · <strong>Not affiliated with the US DoD or any government agency.</strong>'+
+    '</div></body></html>';
+  var w = window.open('','_blank');
+  if (!w) { alert('Pop-up blocked — please allow pop-ups for clearanceiq.io and try again.'); return; }
+  w.document.write(html); w.document.close();
+  setTimeout(function(){ try { w.focus(); w.print(); } catch(e){} }, 400);
+}
+
+/* ── Booking form submit ── */
+function submitBookingRequest(e) {
+  e.preventDefault();
+  var name  = (document.getElementById('book-name')  || {}).value  || '';
+  var email = (document.getElementById('book-email') || {}).value  || '';
+  var co    = (document.getElementById('book-co')    || {}).value  || '';
+  var time  = (document.getElementById('book-time')  || {}).value  || '';
+  if (!email.includes('@')) { return; }
+  fetch('https://formspree.io/f/xwvgkjvk', {
+    method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:name, email:email, company:co, preferred_time:time, source:'clearanceiq.io booking modal'})
+  }).then(function(){
+    var form = document.getElementById('m-booking-form');
+    var ok   = document.getElementById('book-ok');
+    if (form) form.style.display = 'none';
+    if (ok)   ok.style.display   = 'block';
+  }).catch(function(){ /* silent fail — link still in OK state */ });
+  if (window.trackEvent) window.trackEvent('booking_request', {});
 }
 
 /* ── Cookie consent ── */
