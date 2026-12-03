@@ -843,7 +843,7 @@ body::before {
   position: fixed;
   inset: 0;
   background: rgba(7, 17, 31, 0.88);
-  z-index: 500;
+  z-index: 9999;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -884,6 +884,7 @@ body::before {
   padding: 5px 8px;
   border-radius: 7px;
   transition: color 0.15s, background 0.15s;
+  z-index: 1;
 }
 .modal-close:hover { color: var(--fg); background: rgba(255,255,255,0.1); }
 
@@ -1095,14 +1096,9 @@ body::before {
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-eyebrow">ClearanceIQ Expert Support</div>
     <h3 class="modal-h">Book a Free 15-Min Expert Call</h3>
-    <p class="modal-p">Talk to a ClearanceIQ CMMC advisor. We'll review your assessment results, answer questions about your documentation package, and help you plan your certification timeline.</p>
-    <div style="background:rgba(56,217,245,0.06);border:1px solid rgba(56,217,245,0.15);border-radius:10px;padding:14px 16px;margin-bottom:18px;">
-      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--cyan);margin-bottom:8px;">What we cover</div>
-      <div style="font-size:13px;color:var(--fg-muted);line-height:1.6;">
-        ✓ Your SPRS score &amp; risk level · ✓ Which product is right for you<br>
-        ✓ Timeline to CMMC Level 2 · ✓ DFARS submission process
-      </div>
-    </div>
+    <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-bottom:6px;font-size:15px;">📅 Pick a Time on Calendar →</a>
+    <div style="text-align:center;font-size:12px;color:var(--fg-dim);margin-bottom:16px;">Instant confirmation · Free 15-min session with a CMMC advisor</div>
+    <div style="text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-dim);margin:4px 0 12px;">— or leave your details for a callback —</div>
     <form id="m-booking-form" onsubmit="submitBookingRequest(event)" style="display:flex;flex-direction:column;gap:10px;">
       <input type="text"  id="book-name"  required placeholder="Your Name *" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
       <input type="email" id="book-email" required placeholder="Work Email *" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
@@ -1114,7 +1110,7 @@ body::before {
         <option>Afternoons (1–5 PM)</option>
         <option>Flexible — any time works</option>
       </select>
-      <button type="submit" class="modal-btn-primary" style="margin-top:4px;">Request My Expert Call →</button>
+      <button type="submit" class="modal-btn-primary" style="margin-top:4px;background:transparent;border:1px solid var(--cyan);color:var(--cyan);">Request My Callback →</button>
     </form>
     <div id="book-ok" style="display:none;text-align:center;padding:20px 0;">
       <div style="font-size:36px;margin-bottom:10px;">📅</div>
@@ -1533,7 +1529,7 @@ body::before {
               <span class="price-suffix">&nbsp;one-time</span>
             </div>
             <div class="bundle-savings">Save $99 vs. buying separately</div>
-            <button class="tier-btn c-fill" onclick="openModal('m-bundle')">Get CERTIFY BUNDLE →</button>
+            <a href="https://certify.clearanceiq.io" target="_blank" rel="noopener" class="tier-btn c-fill" style="text-decoration:none;text-align:center;display:inline-block;">Get CERTIFY BUNDLE →</a>
           </div>
         </div>
       </div>
@@ -1766,6 +1762,10 @@ function showResults() {
   } else {
     riskLevel = 'CRITICAL';     riskColor = '#ef4444'; riskBg = 'rgba(239,68,68,0.1)';
   }
+  // Auto-fail overrides score-based risk — a certification blocker is always HIGH RISK
+  if (!noCUI && autofails.length > 0) {
+    riskLevel = 'HIGH RISK'; riskColor = '#ef4444'; riskBg = 'rgba(239,68,68,0.07)';
+  }
 
   // ── Build 14-family status map ──────────────────────────────────────────
   var ALL_FAMILIES = [
@@ -1832,7 +1832,7 @@ function showResults() {
       var fd = familyData[fi];
       var icon, color, label;
       if      (fd.status === 'pass')        { icon='✓'; color='#22c55e'; label='OK'; }
-      else if (fd.status === 'autofail')    { icon='✕'; color='#ef4444'; label='AUTO-FAIL'; }
+      else if (fd.status === 'autofail')    { icon='✕'; color='#ef4444'; label='AUTO-FAIL (−'+fd.deduct+' pts)'; }
       else if (fd.status === 'gap')         { icon='⚠'; color='#ef4444'; label='−'+fd.deduct+' pts'; }
       else if (fd.status === 'unsure')      { icon='?'; color='#f59e0b'; label='~−'+fd.deduct+' pts'; }
       else                                  { icon='—'; color='rgba(255,255,255,0.3)'; label='Not assessed'; }
