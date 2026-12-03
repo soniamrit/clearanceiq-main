@@ -884,7 +884,7 @@ body::before {
   padding: 5px 8px;
   border-radius: 7px;
   transition: color 0.15s, background 0.15s;
-  z-index: 1;
+  z-index: 10;
 }
 .modal-close:hover { color: var(--fg); background: rgba(255,255,255,0.1); }
 
@@ -1166,7 +1166,7 @@ body::before {
 <div class="modal-overlay" id="m-defend">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-eyebrow">DEFEND — $299 One-Time</div>
+    <div class="modal-eyebrow">DEFEND — $299 / yr</div>
     <h3 class="modal-h">14-family policy pack, generated</h3>
     <p class="modal-p">Complete your free assessment, see your policy gaps across all 14 NIST 800-171 families, then generate ready-to-sign policies for each one.</p>
     <div class="modal-steps">
@@ -1443,7 +1443,7 @@ body::before {
           <span class="price-main">$499</span>
           <span class="price-suffix">&nbsp;one-time</span>
         </div>
-        <button class="tier-btn c-fill" onclick="openModal('m-document')">Get Started →</button>
+        <button class="tier-btn c-fill" onclick="openModal('m-document')">Learn More →</button>
         <hr class="feat-divider">
         <div class="feat-head">Everything in DISCOVER, plus</div>
         <ul class="feat-list">
@@ -1477,9 +1477,9 @@ body::before {
         <p class="tier-desc">Generate all 14 NIST 800-171 family policies — tailored to your org, ready to sign and deploy.</p>
         <div class="price-row">
           <span class="price-main">$299</span>
-          <span class="price-suffix">&nbsp;one-time</span>
+          <span class="price-suffix">&nbsp;/yr</span>
         </div>
-        <button class="tier-btn g" onclick="openModal('m-defend')">Get Started →</button>
+        <button class="tier-btn g" onclick="openModal('m-defend')">Learn More →</button>
         <hr class="feat-divider">
         <div class="feat-head">Everything in DISCOVER, plus</div>
         <ul class="feat-list">
@@ -1605,7 +1605,7 @@ body::before {
       <div class="ai-price-col">
         <span class="ai-price-big">$499</span>
         <span class="ai-price-unit">per review run</span>
-        <button class="ai-btn" onclick="openModal('m-redteam')">Add to My Plan →</button>
+        <button class="ai-btn" onclick="openModal('m-redteam')">Learn More →</button>
       </div>
     </div>
   </div>
@@ -1843,6 +1843,7 @@ function showResults() {
           '<span style="font-size:11px;font-weight:700;color:' + color + ';white-space:nowrap;">' + icon + ' ' + label + '</span>' +
         '</div>';
     }
+    familyBreakdownHtml += '<div style="margin-top:8px;padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:5px;font-size:11px;color:rgba(255,255,255,0.35);line-height:1.5;">— MA · PE · PS require the full 110-control review at certify.clearanceiq.io</div>';
     familyBreakdownHtml += '</div></div>';
   }
 
@@ -1852,7 +1853,7 @@ function showResults() {
 
   var ctaHtml = noCUI
     ? '<button class="modal-btn-primary" onclick="closeModal()">Got it — CMMC may not apply</button>'
-    : '<a href="https://certify.clearanceiq.io" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;">Get CERTIFY BUNDLE — $699 →</a>';
+    : '<button class="modal-btn-primary" onclick="closeModal();window.open(\'https://certify.clearanceiq.io\',\'_blank\')">Get CERTIFY BUNDLE — $699 →</button>';
 
   var emailHtml = !noCUI ? (
     '<div style="margin-top:16px;border-top:1px solid rgba(56,217,245,0.1);padding-top:14px;">' +
@@ -1867,6 +1868,7 @@ function showResults() {
   ) : '';
 
   var box = document.getElementById('assess-box');
+  box.scrollTop = 0;
   box.innerHTML =
     '<div class="modal-eyebrow">Assessment Complete · SPRS Estimate</div>' +
     '<h3 class="modal-h">Your baseline score</h3>' +
