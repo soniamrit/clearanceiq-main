@@ -1902,7 +1902,7 @@ function showResults() {
       '<div class="score-num" style="color:' + riskColor + ';">' + (noCUI ? 'N/A' : score) + '</div>' +
       '<div>' +
         '<div class="score-badge" style="background:' + riskBg + ';border:1px solid ' + riskColor + '33;color:' + riskColor + ';">' + riskLevel + '</div>' +
-        '<div style="font-size:12px;color:var(--fg-dim);">out of 110 possible</div>' +
+        '<div style="font-size:12px;color:var(--fg-dim);">' + (autofails.length > 0 ? 'out of 110 — <span style="color:#ef4444;font-weight:700;font-size:11px;">auto-fail override ↓</span>' : 'out of 110 possible') + '</div>' +
       '</div>' +
     '</div>' +
     autofailHtml +
