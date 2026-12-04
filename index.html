@@ -1688,15 +1688,20 @@ function closeModal() {
 }
 /* Repaint open modal on tab-return — fixes backdrop-filter compositor freeze in Chrome.
    IMPORTANT: clear inline style (='') not set to flex — class CSS must control display
-   so closeModal()'s classList.remove('open') can still set display:none via the CSS rule. */
-document.addEventListener('visibilitychange', function() {
-  if (document.visibilityState !== 'visible') return;
+   so closeModal()'s classList.remove('open') can still set display:none via the CSS rule.
+   Two listeners: visibilitychange covers normal tab switches; focus covers the case where
+   window.open() opens a popup window (not a tab), so the original page was never "hidden". */
+function _repaintOpenModal() {
   var overlay = document.querySelector('.modal-overlay.open');
   if (!overlay) return;
   overlay.style.display = 'none';
   overlay.getBoundingClientRect(); // force layout flush — re-creates compositor layer
   overlay.style.display = '';     // clear inline style; .open class restores display:flex
+}
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible') _repaintOpenModal();
 });
+window.addEventListener('focus', _repaintOpenModal);
 /* Close modal on Escape key */
 document.addEventListener('keydown', function(e) {
   if ((e.key === 'Escape' || e.key === 'Esc') && document.querySelector('.modal-overlay.open')) {
@@ -1971,9 +1976,11 @@ function exportGapReport(score, riskLevel) {
     return '<tr><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;font-weight:700;font-family:\'Courier New\',monospace;color:#1F2937;">'+f.code+'</td><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;">'+f.name+'</td><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;background:'+bg+';color:'+color+';font-weight:600;font-size:13px;">'+label+'</td></tr>';
   }).join('');
   var dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>ClearanceIQ SPRS Gap Report — '+dateStr+'</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;color:#111;padding:0 24px;}h1{color:#0F172A;font-size:22px;margin-bottom:4px;}h2{color:#1E40AF;font-size:16px;border-bottom:2px solid #DBEAFE;padding-bottom:6px;margin-top:28px;}.score-box{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:10px;padding:20px 24px;margin:20px 0;display:flex;align-items:center;gap:24px;}.score-num{font-size:52px;font-weight:900;color:#1E40AF;line-height:1;}.score-info{flex:1;}.risk-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:13px;background:#FEE2E2;color:#991B1B;}.sub{font-size:12px;color:#6B7280;margin-top:4px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th{background:#1E3A5F;color:white;padding:10px 12px;text-align:left;font-size:13px;}tr:nth-child(even) td{background:#F8FAFC;}.footer{margin-top:36px;font-size:11px;color:#6B7280;border-top:1px solid #E5E7EB;padding-top:14px;line-height:1.6;}@media print{body{margin:20px;}}</style></head><body>'+
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>ClearanceIQ SPRS Gap Report — '+dateStr+'</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;color:#111;padding:0 24px;}h1{color:#0F172A;font-size:22px;margin-bottom:4px;}h2{color:#1E40AF;font-size:16px;border-bottom:2px solid #DBEAFE;padding-bottom:6px;margin-top:28px;}.score-box{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:10px;padding:20px 24px;margin:20px 0;display:flex;align-items:center;gap:24px;}.score-num{font-size:52px;font-weight:900;color:#1E40AF;line-height:1;}.score-info{flex:1;}.risk-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:13px;background:#FEE2E2;color:#991B1B;}.sub{font-size:12px;color:#6B7280;margin-top:4px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th{background:#1E3A5F;color:white;padding:10px 12px;text-align:left;font-size:13px;}tr:nth-child(even) td{background:#F8FAFC;}.footer{margin-top:36px;font-size:11px;color:#6B7280;border-top:1px solid #E5E7EB;padding-top:14px;line-height:1.6;}.print-btn{display:block;margin:0 0 20px;padding:12px 28px;background:#1E3A5F;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}@media print{.print-btn{display:none;}body{margin:20px;}}</style></head><body>'+
+    '<button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>'+
     '<h1>🛡️ ClearanceIQ SPRS Gap Report</h1>'+
-    '<p style="color:#4B5563;font-size:13px;margin:0 0 16px;">Generated: '+dateStr+' · clearanceiq.io · Anonymous-First Architecture™</p>'+
+    '<p style="color:#4B5563;font-size:13px;margin:0 0 4px;">Generated: '+dateStr+' · clearanceiq.io · Anonymous-First Architecture™</p>'+
+    '<p style="color:#6B7280;font-size:11px;margin:0 0 16px;font-style:italic;">For Internal Use Only — Not an Official SPRS Submission · Your answers never left your browser.</p>'+
     '<div class="score-box"><div class="score-num">'+score+'</div><div class="score-info"><div style="font-size:13px;color:#374151;font-weight:600;">Estimated SPRS Score</div><div style="font-size:12px;color:#6B7280;">out of 110 possible points</div><div style="margin-top:8px;"><span class="risk-badge" style="background:'+
       (riskLevel==='LOW RISK'?'#DCFCE7':riskLevel==='MEDIUM RISK'?'#FEF3C7':'#FEE2E2')+';color:'+
       (riskLevel==='LOW RISK'?'#166534':riskLevel==='MEDIUM RISK'?'#92400E':'#991B1B')+';">'+riskLevel+'</span></div></div></div>'+
@@ -1984,7 +1991,6 @@ function exportGapReport(score, riskLevel) {
     'Families marked "Not assessed" (MA · Maintenance, PE · Physical Protection, PS · Personnel Security) require the full 110-control review at <strong>certify.clearanceiq.io</strong>.<br><br>'+
     'Anonymous-First Architecture™ · Patent Pending U.S. App. 62/110,863 · ClearanceIQ Inc. 2026 · <strong>Not affiliated with the US DoD or any government agency.</strong>'+
     '</div>'+
-    '<script>window.onload=function(){setTimeout(function(){try{window.print();}catch(e){}},400);};<\/script>'+
     '</body></html>';
   var blob = new Blob([html], {type: 'text/html'});
   var blobUrl = URL.createObjectURL(blob);
