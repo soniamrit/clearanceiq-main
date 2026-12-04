@@ -1962,11 +1962,12 @@ function exportGapReport(score, riskLevel) {
     '<strong>Screening estimate only</strong> — Based on 13 yes/no questions. The official NIST SP 800-171 assessment covers all 110 controls across these 14 families.<br>'+
     'Families marked "Not assessed" (MA · Maintenance, PE · Physical Protection, PS · Personnel Security) require the full 110-control review at <strong>certify.clearanceiq.io</strong>.<br><br>'+
     'Anonymous-First Architecture™ · Patent Pending U.S. App. 62/110,863 · ClearanceIQ Inc. 2026 · <strong>Not affiliated with the US DoD or any government agency.</strong>'+
-    '</div></body></html>';
+    '</div>'+
+    '<script>setTimeout(function(){try{window.print();}catch(e){}},400);<\/script>'+
+    '</body></html>';
   var w = window.open('','_blank');
   if (!w) { alert('Pop-up blocked — please allow pop-ups for clearanceiq.io and try again.'); return; }
   w.document.write(html); w.document.close();
-  setTimeout(function(){ try { w.focus(); w.print(); } catch(e){} }, 400);
 }
 
 /* ── Booking form submit ── */
