@@ -1675,23 +1675,33 @@ var answers  = [];
 
 /* ── Modal system ── */
 function openModal(id) {
-  document.getElementById(id).classList.add('open');
+  var overlay = document.getElementById(id);
+  overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
   if (id === 'm-assess') startAssessment();
+  // Close on backdrop click (click on overlay itself, not the box inside it)
+  overlay.onclick = function(e) { if (e.target === overlay) closeModal(); };
 }
 function closeModal() {
   document.querySelectorAll('.modal-overlay').forEach(function(m) { m.classList.remove('open'); });
   document.body.style.overflow = '';
 }
-/* Repaint open modal on tab-return — fixes backdrop-filter compositor freeze in Chrome
-   where pointer events get stuck on a detached compositing layer after tab-switch */
+/* Repaint open modal on tab-return — fixes backdrop-filter compositor freeze in Chrome.
+   IMPORTANT: clear inline style (='') not set to flex — class CSS must control display
+   so closeModal()'s classList.remove('open') can still set display:none via the CSS rule. */
 document.addEventListener('visibilitychange', function() {
   if (document.visibilityState !== 'visible') return;
   var overlay = document.querySelector('.modal-overlay.open');
   if (!overlay) return;
   overlay.style.display = 'none';
-  overlay.getBoundingClientRect(); // force layout flush
-  overlay.style.display = 'flex';
+  overlay.getBoundingClientRect(); // force layout flush — re-creates compositor layer
+  overlay.style.display = '';     // clear inline style; .open class restores display:flex
+});
+/* Close modal on Escape key */
+document.addEventListener('keydown', function(e) {
+  if ((e.key === 'Escape' || e.key === 'Esc') && document.querySelector('.modal-overlay.open')) {
+    closeModal();
+  }
 });
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
 document.querySelectorAll('.modal-overlay').forEach(function(m) {
@@ -1961,7 +1971,7 @@ function exportGapReport(score, riskLevel) {
     return '<tr><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;font-weight:700;font-family:\'Courier New\',monospace;color:#1F2937;">'+f.code+'</td><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;">'+f.name+'</td><td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;background:'+bg+';color:'+color+';font-weight:600;font-size:13px;">'+label+'</td></tr>';
   }).join('');
   var dateStr = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  var html='<!DOCTYPE html><html><head><title>ClearanceIQ SPRS Gap Report — '+dateStr+'</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;color:#111;padding:0 24px;}h1{color:#0F172A;font-size:22px;margin-bottom:4px;}h2{color:#1E40AF;font-size:16px;border-bottom:2px solid #DBEAFE;padding-bottom:6px;margin-top:28px;}.score-box{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:10px;padding:20px 24px;margin:20px 0;display:flex;align-items:center;gap:24px;}.score-num{font-size:52px;font-weight:900;color:#1E40AF;line-height:1;}.score-info{flex:1;}.risk-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:13px;background:#FEE2E2;color:#991B1B;}.sub{font-size:12px;color:#6B7280;margin-top:4px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th{background:#1E3A5F;color:white;padding:10px 12px;text-align:left;font-size:13px;}tr:nth-child(even) td{background:#F8FAFC;}.footer{margin-top:36px;font-size:11px;color:#6B7280;border-top:1px solid #E5E7EB;padding-top:14px;line-height:1.6;}@media print{body{margin:20px;}}</style></head><body>'+
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>ClearanceIQ SPRS Gap Report — '+dateStr+'</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;color:#111;padding:0 24px;}h1{color:#0F172A;font-size:22px;margin-bottom:4px;}h2{color:#1E40AF;font-size:16px;border-bottom:2px solid #DBEAFE;padding-bottom:6px;margin-top:28px;}.score-box{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:10px;padding:20px 24px;margin:20px 0;display:flex;align-items:center;gap:24px;}.score-num{font-size:52px;font-weight:900;color:#1E40AF;line-height:1;}.score-info{flex:1;}.risk-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-weight:700;font-size:13px;background:#FEE2E2;color:#991B1B;}.sub{font-size:12px;color:#6B7280;margin-top:4px;}table{width:100%;border-collapse:collapse;margin-top:12px;}th{background:#1E3A5F;color:white;padding:10px 12px;text-align:left;font-size:13px;}tr:nth-child(even) td{background:#F8FAFC;}.footer{margin-top:36px;font-size:11px;color:#6B7280;border-top:1px solid #E5E7EB;padding-top:14px;line-height:1.6;}@media print{body{margin:20px;}}</style></head><body>'+
     '<h1>🛡️ ClearanceIQ SPRS Gap Report</h1>'+
     '<p style="color:#4B5563;font-size:13px;margin:0 0 16px;">Generated: '+dateStr+' · clearanceiq.io · Anonymous-First Architecture™</p>'+
     '<div class="score-box"><div class="score-num">'+score+'</div><div class="score-info"><div style="font-size:13px;color:#374151;font-weight:600;">Estimated SPRS Score</div><div style="font-size:12px;color:#6B7280;">out of 110 possible points</div><div style="margin-top:8px;"><span class="risk-badge" style="background:'+
