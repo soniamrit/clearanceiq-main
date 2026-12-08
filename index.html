@@ -434,6 +434,89 @@ body::before {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
 }
+
+/* ── Add-On Pricing Row ── */
+.addon-pricing-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.addon-pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 22px;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.addon-pricing-card:hover {
+  border-color: var(--border-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+.addon-pricing-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.addon-chip-sm {
+  background: rgba(168,85,247,0.1);
+  border: 1px solid rgba(168,85,247,0.28);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.addon-chip-sm.c {
+  background: rgba(56,217,245,0.07);
+  border-color: rgba(56,217,245,0.2);
+  color: var(--cyan);
+}
+.addon-pricing-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin: 0 0 7px;
+}
+.addon-pricing-desc {
+  font-size: 13px;
+  color: var(--fg-muted);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.addon-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.addon-price-main {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.addon-price-main.p { color: var(--purple); }
+.addon-price-suffix {
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+.addon-or {
+  font-size: 12px;
+  color: var(--fg-dim);
+  margin-bottom: 16px;
+}
+
 .pricing-grid-sustain {
   grid-template-columns: 1fr;
   max-width: 400px;
@@ -1027,6 +1110,7 @@ body::before {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
   .pricing-grid-sustain { max-width: 420px; }
+  .addon-pricing-row { grid-template-columns: 1fr; max-width: 420px; margin: 24px auto 0; }
   .bundle-inner { flex-direction: column; gap: 20px; }
   .bundle-right { flex: 1 1 auto; width: 100%; text-align: left; }
   .ai-card { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; }
@@ -1130,46 +1214,46 @@ body::before {
   </div>
 </div>
 
-<div class="modal-overlay" id="m-document">
+<div class="modal-overlay" id="m-certify">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-eyebrow">DOCUMENT — $499 One-Time</div>
-    <h3 class="modal-h">Your SSP + POA&amp;M, generated</h3>
-    <p class="modal-p">Complete your free DISCOVER assessment, then generate your full System Security Plan and Plan of Action &amp; Milestones — tailored to your 110-control answers.</p>
+    <div class="modal-eyebrow">CERTIFY — $999 One-Time</div>
+    <h3 class="modal-h">Complete certification package, generated</h3>
+    <p class="modal-p">Walk through all 110 NIST SP 800-171 controls, then generate your complete documentation suite — SSP, POA&amp;M, all 14 policies, and your SPRS affidavit. Everything an auditor will ask for.</p>
     <div class="modal-steps">
       <div class="mstep">
         <div class="mstep-num">1</div>
         <div class="mstep-body">
-          <strong>Complete your SPRS baseline</strong>
-          <p>Finish the 13-question anonymous assessment. See your score, gap report, and auto-fail risks.</p>
+          <strong>Complete your SPRS baseline — free</strong>
+          <p>Finish the 13-question anonymous DISCOVER assessment. See your score, gap report, and auto-fail risks before paying anything.</p>
         </div>
       </div>
       <div class="mstep">
         <div class="mstep-num">2</div>
         <div class="mstep-body">
-          <strong>Generate your SSP + POA&amp;M — $499</strong>
-          <p>AI maps your answers across all 110 NIST SP 800-171 controls and generates your complete documentation package.</p>
+          <strong>Document 110 controls on CERTIFY — $999</strong>
+          <p>AI maps your answers across all 110 controls and generates your SSP, POA&amp;M, all 14 NIST family policies, and SPRS affidavit simultaneously.</p>
         </div>
       </div>
       <div class="mstep">
         <div class="mstep-num">3</div>
         <div class="mstep-body">
           <strong>Download and submit</strong>
-          <p>Get your SSP, POA&amp;M, and SPRS affidavit as editable .docx + .pdf — ready for DFARS submission.</p>
+          <p>Editable .docx + .pdf — ready for DFARS submission, SPRS score reporting, and C3PAO audit when Phase 2 resumes.</p>
         </div>
       </div>
     </div>
-    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io?plan=document','_blank')">Get Started on CERTIFY — Free Assessment →</button>
-    <div class="modal-fine">Pay once · Own your docs forever · No subscription</div>
+    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io?plan=certify','_blank')">Get Started on CERTIFY →</button>
+    <div class="modal-fine">Pay once · Own your docs forever · No subscription · Phase 1 self-assessment ready</div>
   </div>
 </div>
 
-<div class="modal-overlay" id="m-defend">
+<div class="modal-overlay" id="m-policy">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-eyebrow">DEFEND — $299 / yr</div>
-    <h3 class="modal-h">14-family policy pack, generated</h3>
-    <p class="modal-p">Complete your free assessment, see your policy gaps across all 14 NIST 800-171 families, then generate ready-to-sign policies for each one.</p>
+    <div class="modal-eyebrow">Policy Generator — Add-On</div>
+    <h3 class="modal-h">14-family policy pack, AI-tailored to your org</h3>
+    <p class="modal-p">Generate ready-to-sign policies across all 14 NIST SP 800-171 control families — tailored to your organization's specific environment and assessment answers.</p>
     <div class="modal-steps">
       <div class="mstep">
         <div class="mstep-num">1</div>
@@ -1181,64 +1265,42 @@ body::before {
       <div class="mstep">
         <div class="mstep-num">2</div>
         <div class="mstep-body">
-          <strong>Generate 14 NIST policies — $299</strong>
-          <p>AI tailors each policy to your organization — Access Control, Incident Response, Configuration Management, and 11 more.</p>
+          <strong>Generate policies — $3,999 for all 14, or $599 each</strong>
+          <p>AI tailors each policy to your organization — Access Control, Incident Response, Configuration Management, and 11 more. Buy all 14 or only the families you're missing.</p>
         </div>
       </div>
       <div class="mstep">
         <div class="mstep-num">3</div>
         <div class="mstep-body">
           <strong>Download and deploy</strong>
-          <p>Editable .docx templates — ready to sign, distribute, and reference in your SSP.</p>
+          <p>Editable .docx templates — ready to sign, distribute, and reference in your SSP as evidence of policy implementation.</p>
         </div>
       </div>
     </div>
-    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io?plan=defend','_blank')">Get 14-Policy Pack on CERTIFY →</button>
-    <div class="modal-fine">$299/yr · 14 policy templates · Renews annually</div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="m-bundle">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-eyebrow">CERTIFY BUNDLE — $699 · Save $99</div>
-    <h3 class="modal-h">Complete documentation package</h3>
-    <p class="modal-p">DOCUMENT + DEFEND together — your full SSP, POA&amp;M, and all 14 policies in one C3PAO-ready package. Save $99 vs. buying separately.</p>
-    <p class="modal-p" style="font-size:12px;color:var(--fg-dim);margin-top:-8px;">Phase 1 self-assessment is the active compliance path. This package prepares you for C3PAO certification when Phase 2 assessments resume.</p>
-    <div class="modal-steps">
-      <div class="mstep">
-        <div class="mstep-num">1</div>
-        <div class="mstep-body">
-          <strong>Complete your free assessment</strong>
-          <p>Finish the DISCOVER assessment — your answers drive every document that gets generated.</p>
+    <div style="background:rgba(56,217,245,0.06);border:1px solid rgba(56,217,245,0.18);border-radius:10px;padding:12px 16px;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--cyan);margin-bottom:4px;">All 14 Families</div>
+          <div style="font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--fg);">$3,999</div>
         </div>
-      </div>
-      <div class="mstep">
-        <div class="mstep-num">2</div>
-        <div class="mstep-body">
-          <strong>DOCUMENT + DEFEND generated together — $699</strong>
-          <p>SSP, POA&amp;M, and all 14 NIST 800-171 family policies — generated in parallel from your control answers.</p>
-        </div>
-      </div>
-      <div class="mstep">
-        <div class="mstep-num">3</div>
-        <div class="mstep-body">
-          <strong>C3PAO-ready package</strong>
-          <p>Download your complete documentation suite — everything an auditor will ask for, in one place.</p>
+        <div style="font-size:18px;color:var(--fg-dim);">or</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--cyan);margin-bottom:4px;">Per Family</div>
+          <div style="font-size:22px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--fg);">$599</div>
         </div>
       </div>
     </div>
-    <a href="https://certify.clearanceiq.io?plan=bundle" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;" onclick="closeModal()">Go to CERTIFY — Start Your Bundle →</a>
-    <div class="modal-fine">Pay once · Full audit-ready package · Save $99 vs. separate</div>
+    <button class="modal-btn-primary" onclick="closeModal();window.open('https://certify.clearanceiq.io?plan=policy','_blank')">Add Policy Generator on CERTIFY →</button>
+    <div class="modal-fine">Works with any tier · AC, AT, AU, CM, IA, IR, MA, MP, PS, PE, RA, CA, SC, SI</div>
   </div>
 </div>
 
 <div class="modal-overlay" id="m-sustain">
   <div class="modal-box purple-modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-eyebrow purple">SUSTAIN — Annual Plan · $2,400/yr</div>
+    <div class="modal-eyebrow purple">SUSTAIN — Annual Plan · $4,999/yr</div>
     <h3 class="modal-h">Stay certified, every year</h3>
-    <p class="modal-p">Annual plan for small DIB contractors (≤25 FTE) — all docs regenerated, one AI Red Team run, quarterly re-assessment. No surprises.</p>
+    <p class="modal-p">Annual plan for DIB contractors — all docs regenerated, unlimited AI Red Team runs, quarterly re-assessment. The economics are simple: at $499/run, unlimited access pays for itself in under 11 runs.</p>
     <div class="modal-steps">
       <div class="mstep">
         <div class="mstep-num p">1</div>
@@ -1250,8 +1312,8 @@ body::before {
       <div class="mstep">
         <div class="mstep-num p">2</div>
         <div class="mstep-body">
-          <strong>1 AI Red Team run / year included</strong>
-          <p>Adversarial pre-audit review included — a $499 value — so you're never surprised by a C3PAO finding.</p>
+          <strong>Unlimited AI Red Team runs included</strong>
+          <p>Run adversarial pre-audit reviews as many times as you need — before submission, after remediation, before a C3PAO audit. Each run costs $499 à la carte.</p>
         </div>
       </div>
       <div class="mstep">
@@ -1263,7 +1325,7 @@ body::before {
       </div>
     </div>
     <button class="modal-btn-primary purple" onclick="window.open('https://certify.clearanceiq.io?plan=sustain','_blank')">Start Annual Plan →</button>
-    <div class="modal-fine">$2,400/yr · Small DIB (≤25 FTE) · Patent Pending · U.S. App. 62/110,863</div>
+    <div class="modal-fine">$4,999/yr · Unlimited AI Red Team · Patent Pending · U.S. App. 62/110,863</div>
   </div>
 </div>
 
@@ -1435,17 +1497,17 @@ body::before {
         <p class="patent-micro">Answers stay in your browser · Patent Pending</p>
       </div>
 
-      <!-- DOCUMENT — featured -->
+      <!-- CERTIFY — featured -->
       <div class="pc featured">
         <div class="popular-badge">Most Popular</div>
-        <span class="tier-label c">SSP + POA&amp;M</span>
-        <h3 class="tier-name">DOCUMENT</h3>
-        <p class="tier-desc">Generate your complete System Security Plan and Plan of Action &amp; Milestones — built from your 110-control answers.</p>
+        <span class="tier-label c">Full Certification Package</span>
+        <h3 class="tier-name">CERTIFY</h3>
+        <p class="tier-desc">Complete documentation for DFARS compliance — SSP, POA&amp;M, all 14 policies, and your SPRS affidavit.</p>
         <div class="price-row">
-          <span class="price-main">$499</span>
+          <span class="price-main">$999</span>
           <span class="price-suffix">&nbsp;one-time</span>
         </div>
-        <button class="tier-btn c-fill" onclick="openModal('m-document')">Learn More →</button>
+        <button class="tier-btn c-fill" onclick="openModal('m-certify')">Get CERTIFY →</button>
         <hr class="feat-divider">
         <div class="feat-head">Everything in DISCOVER, plus</div>
         <ul class="feat-list">
@@ -1456,6 +1518,10 @@ body::before {
           <li>
             <svg class="check c" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
             Plan of Action &amp; Milestones (POA&amp;M)
+          </li>
+          <li>
+            <svg class="check c" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
+            All 14 NIST SP 800-171 family policies
           </li>
           <li>
             <svg class="check c" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
@@ -1472,94 +1538,26 @@ body::before {
         </ul>
       </div>
 
-      <!-- DEFEND -->
-      <div class="pc">
-        <span class="tier-label g">Policy Pack</span>
-        <h3 class="tier-name">DEFEND</h3>
-        <p class="tier-desc">Generate all 14 NIST 800-171 family policies — tailored to your org, ready to sign and deploy.</p>
-        <div class="price-row">
-          <span class="price-main">$299</span>
-          <span class="price-suffix">&nbsp;/yr</span>
-        </div>
-        <button class="tier-btn g" onclick="openModal('m-defend')">Learn More →</button>
-        <hr class="feat-divider">
-        <div class="feat-head">Everything in DISCOVER, plus</div>
-        <ul class="feat-list">
-          <li>
-            <svg class="check g" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            All 14 NIST SP 800-171 family policies
-          </li>
-          <li>
-            <svg class="check g" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            AC, IA, CM, AU, IR, SI &amp; 8 more families
-          </li>
-          <li>
-            <svg class="check g" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            Tailored to your gap assessment answers
-          </li>
-          <li>
-            <svg class="check g" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            Editable .docx templates — sign and distribute
-          </li>
-          <li>
-            <svg class="check g" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            Own your policies · renews annually
-          </li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- CERTIFY BUNDLE — full-width featured row -->
-    <div class="pricing-bundle-row">
-      <div class="pc bundle-card">
-        <div class="popular-badge bundle-badge">Best Value · Save $99</div>
-        <div class="bundle-inner">
-          <div class="bundle-left">
-            <span class="tier-label c">Complete Package</span>
-            <h3 class="tier-name">CERTIFY BUNDLE</h3>
-            <p class="tier-desc">DOCUMENT + DEFEND together — your full SSP, POA&amp;M, and all 14 policies in one C3PAO-ready package.</p>
-            <p class="tier-desc" style="font-size:11px;color:var(--fg-dim);margin-top:-6px;">Phase 1 self-assessment is the active compliance path. This package prepares you for C3PAO certification when Phase 2 assessments resume.</p>
-            <div class="bundle-includes">
-              <span class="bundle-inc-tag">✓ DOCUMENT ($499 value)</span>
-              <span class="bundle-inc-sep">+</span>
-              <span class="bundle-inc-tag">✓ DEFEND ($299 value)</span>
-            </div>
-          </div>
-          <div class="bundle-right">
-            <div class="price-row">
-              <span class="price-main">$699</span>
-              <span class="price-suffix">&nbsp;one-time</span>
-            </div>
-            <div class="bundle-savings">Save $99 vs. buying separately</div>
-            <a href="https://certify.clearanceiq.io?plan=bundle" target="_blank" rel="noopener" class="tier-btn c-fill" style="text-decoration:none;text-align:center;display:inline-block;">Get CERTIFY BUNDLE →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pricing-grid pricing-grid-sustain">
-
       <!-- SUSTAIN -->
       <div class="pc">
-        <span class="tier-label p">Annual · Small DIB (≤25 FTE)</span>
+        <span class="tier-label p">Annual · Stay Certified</span>
         <h3 class="tier-name">SUSTAIN</h3>
-        <p class="tier-desc">Annual plan — all docs, 1 AI Red Team run, quarterly re-assessment. No surprises.</p>
+        <p class="tier-desc">Annual plan — unlimited AI Red Team runs, all docs refreshed, quarterly re-assessment. No surprises.</p>
         <div class="price-row">
-          <span class="price-main">$2,400</span>
+          <span class="price-main">$4,999</span>
           <span class="price-suffix">&nbsp;/ yr</span>
         </div>
         <button class="tier-btn p" onclick="openModal('m-sustain')">Start Annual Plan →</button>
         <hr class="feat-divider">
-        <div class="feat-head">Everything in CERTIFY BUNDLE, plus</div>
+        <div class="feat-head">Everything in CERTIFY, plus</div>
         <ul class="feat-list">
           <li>
             <svg class="check p" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            All docs regenerated annually
+            Unlimited AI Red Team runs (a $499/run value)
           </li>
           <li>
             <svg class="check p" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
-            1 AI Red Team run / year included ($499 value)
+            All docs regenerated annually
           </li>
           <li>
             <svg class="check p" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>
@@ -1582,6 +1580,44 @@ body::before {
       </div>
 
     </div>
+
+    <!-- Add-Ons Row -->
+    <div class="addon-pricing-row">
+
+      <!-- Policy Generator -->
+      <div class="addon-pricing-card">
+        <div class="addon-pricing-eyebrow">
+          <span class="addon-chip-sm c">Add-On</span>
+          <span class="addon-chip-sm c" style="opacity:0.7;">Works with any tier</span>
+        </div>
+        <h4 class="addon-pricing-name">Policy Generator</h4>
+        <p class="addon-pricing-desc">AI-tailored policies across all 14 NIST 800-171 families — Access Control, Incident Response, Configuration Management, and 11 more. Ready to sign and reference in your SSP.</p>
+        <div class="addon-price-row">
+          <span class="addon-price-main">$3,999</span>
+          <span class="addon-price-suffix">&nbsp;all 14 policies</span>
+        </div>
+        <div class="addon-or">or $599 per policy family</div>
+        <button class="tier-btn c-fill" onclick="openModal('m-policy')">Learn More →</button>
+      </div>
+
+      <!-- AI Red Team -->
+      <div class="addon-pricing-card">
+        <div class="addon-pricing-eyebrow">
+          <span class="addon-chip-sm">Add-On</span>
+          <span class="addon-chip-sm" style="opacity:0.7;">Unlimited in SUSTAIN</span>
+        </div>
+        <h4 class="addon-pricing-name">AI Red Team</h4>
+        <p class="addon-pricing-desc">Adversarial pre-audit review of your 110 control responses. Finds gaps, logical inconsistencies, unsupported claims, and auto-fail triggers before you submit — or before a C3PAO finds them for $138K.</p>
+        <div class="addon-price-row">
+          <span class="addon-price-main p">$499</span>
+          <span class="addon-price-suffix">&nbsp;per review run</span>
+        </div>
+        <div class="addon-or">Unlimited runs included with SUSTAIN</div>
+        <button class="tier-btn p" onclick="openModal('m-redteam')">Learn More →</button>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
