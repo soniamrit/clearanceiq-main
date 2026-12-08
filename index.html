@@ -1097,9 +1097,6 @@ body::before {
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-eyebrow">ClearanceIQ Expert Support</div>
     <h3 class="modal-h">Book a Free 30-Min Expert Call</h3>
-    <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-bottom:6px;font-size:15px;">📅 Pick a Time on Calendar →</a>
-    <div style="text-align:center;font-size:12px;color:var(--fg-dim);margin-bottom:16px;">Instant confirmation · Free 30-min session with a CMMC advisor</div>
-    <div style="text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-dim);margin:4px 0 12px;">— or leave your details for a callback —</div>
     <form id="m-booking-form" onsubmit="submitBookingRequest(event)" style="display:flex;flex-direction:column;gap:10px;">
       <input type="text"  id="book-name"  required placeholder="Your Name *" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
       <input type="email" id="book-email" required placeholder="Work Email *" style="background:rgba(255,255,255,0.05);border:1px solid rgba(56,217,245,0.2);border-radius:7px;padding:10px 14px;color:var(--fg);font-family:Inter,sans-serif;font-size:14px;outline:none;"/>
@@ -1111,13 +1108,16 @@ body::before {
         <option>Afternoons (1–5 PM)</option>
         <option>Flexible — any time works</option>
       </select>
-      <button type="submit" class="modal-btn-primary" style="margin-top:4px;background:transparent;border:1px solid var(--cyan);color:var(--cyan);">Request My Callback →</button>
+      <button type="submit" class="modal-btn-primary" style="margin-top:4px;">Request My Callback →</button>
     </form>
     <div id="book-ok" style="display:none;text-align:center;padding:20px 0;">
       <div style="font-size:36px;margin-bottom:10px;">📅</div>
       <div style="font-size:17px;font-weight:700;color:var(--fg);margin-bottom:6px;">Request received!</div>
       <div style="font-size:13px;color:var(--fg-muted);">We'll email you a calendar link within 1 business day.<br>Or pick a time now: <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" rel="noopener" style="color:var(--cyan);">Open Calendar →</a></div>
     </div>
+    <div style="text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-dim);margin:16px 0 10px;">— or book directly —</div>
+    <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" rel="noopener" class="modal-btn-primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-size:14px;">📅 Pick a Time on Calendar →</a>
+    <div style="text-align:center;font-size:12px;color:var(--fg-dim);margin-top:6px;">Instant confirmation · Free 30-min session with a CMMC advisor</div>
     <div class="modal-fine" style="margin-top:14px;">No commitment · Free consultation · Expert advisors only</div>
   </div>
 </div>
@@ -1204,6 +1204,7 @@ body::before {
     <div class="modal-eyebrow">CERTIFY BUNDLE — $699 · Save $99</div>
     <h3 class="modal-h">Complete documentation package</h3>
     <p class="modal-p">DOCUMENT + DEFEND together — your full SSP, POA&amp;M, and all 14 policies in one C3PAO-ready package. Save $99 vs. buying separately.</p>
+    <p class="modal-p" style="font-size:12px;color:var(--fg-dim);margin-top:-8px;">Phase 1 self-assessment is the active compliance path. This package prepares you for C3PAO certification when Phase 2 assessments resume.</p>
     <div class="modal-steps">
       <div class="mstep">
         <div class="mstep-num">1</div>
@@ -1518,6 +1519,7 @@ body::before {
             <span class="tier-label c">Complete Package</span>
             <h3 class="tier-name">CERTIFY BUNDLE</h3>
             <p class="tier-desc">DOCUMENT + DEFEND together — your full SSP, POA&amp;M, and all 14 policies in one C3PAO-ready package.</p>
+            <p class="tier-desc" style="font-size:11px;color:var(--fg-dim);margin-top:-6px;">Phase 1 self-assessment is the active compliance path. This package prepares you for C3PAO certification when Phase 2 assessments resume.</p>
             <div class="bundle-includes">
               <span class="bundle-inc-tag">✓ DOCUMENT ($499 value)</span>
               <span class="bundle-inc-sep">+</span>
@@ -1593,9 +1595,9 @@ body::before {
           <span class="addon-note">Works with any tier</span>
         </div>
         <h3>AI Red Team Review</h3>
-        <p>Before you submit to a C3PAO, let our AI adversarially stress-test your control responses. We find the gaps human auditors catch — logical inconsistencies, unsupported claims, and auto-fail triggers — before they cost you $138,000.</p>
+        <p>Get ready for C3PAO assessment — whenever Phase 2 resumes. Our AI adversarially stress-tests your control responses the way a C3PAO auditor will, finding gaps, logical inconsistencies, unsupported claims, and auto-fail triggers before they cost you $138,000.</p>
         <div class="ai-chips">
-          <span class="ai-chip">Pre-C3PAO submission review</span>
+          <span class="ai-chip">C3PAO-readiness review</span>
           <span class="ai-chip">110-control adversarial analysis</span>
           <span class="ai-chip">Auto-fail trigger detection</span>
           <span class="ai-chip">24-hr turnaround</span>
